@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onboarding Sales Hunting — Programa 5 Días</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap');
+
+  :root {
+    --bg: #0A0A0B;
+    --surface: #141416;
+    --surface-hover: #1A1A1E;
+    --card: #18181C;
+    --border: #2A2A30;
+    --border-light: #3A3A42;
+    --text: #E8E8EC;
+    --text-muted: #8A8A96;
+    --text-dim: #5A5A66;
+    --accent: #FF3B30;
+    --accent-soft: rgba(255,59,48,0.12);
+    --orange: #FF6B2C;
+    --orange-soft: rgba(255,107,44,0.12);
+    --green: #34C759;
+    --green-soft: rgba(52,199,89,0.12);
+    --blue: #007AFF;
+    --blue-soft: rgba(0,122,255,0.12);
+    --yellow: #FFD60A;
+    --yellow-soft: rgba(255,214,10,0.12);
+    --purple: #AF52DE;
+    --purple-soft: rgba(175,82,222,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.45s ease forwards; }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed; top: 0; left: 0; width: 68px; height: 100vh;
+    background: var(--surface); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 0 16px; z-index: 100;
+  }
+  .sidebar-btn {
+    width: 42px; height: 42px; border-radius: 12px; border: 1px solid transparent;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; margin-bottom: 6px; transition: all 0.2s ease;
+    background: transparent; font-weight: 700; font-size: 14px;
+    font-family: inherit;
+  }
+  .sidebar-btn:hover { background: var(--surface-hover); }
+  .sidebar-btn.active-home { background: var(--accent-soft); border-color: rgba(255,59,48,0.4); color: var(--accent); }
+  .sidebar-btn.home-btn { font-size: 17px; font-weight: 800; margin-bottom: 18px; color: var(--text-muted); }
+
+  .sidebar-spacer { flex: 1; }
+  .sidebar-pct { font-size: 11px; font-weight: 700; color: var(--text-dim); padding-bottom: 4px; }
+
+  /* Main */
+  .main { margin-left: 68px; padding: 28px 32px; background: var(--bg); min-height: 100vh; display: flex; justify-content: center; }
+  .main-inner { max-width: 740px; width: 100%; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--accent) 0%, #CC2200 100%);
+    border-radius: 20px; padding: 52px 40px; margin-bottom: 32px;
+    position: relative; overflow: hidden;
+  }
+  .hero-circle1 { position: absolute; top: -40px; right: -40px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.06); }
+  .hero-circle2 { position: absolute; bottom: -60px; left: -20px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,0.04); }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: rgba(255,255,255,0.7); text-transform: uppercase; margin-bottom: 14px; }
+  .hero h1 { font-size: 34px; font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 12px; }
+  .hero p { font-size: 15px; color: rgba(255,255,255,0.8); line-height: 1.5; }
+
+  /* Cards */
+  .info-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px 26px; margin-bottom: 24px;
+  }
+  .info-card p { font-size: 14px; line-height: 1.7; }
+  .info-card strong { color: var(--accent); }
+  .info-card .sub { color: var(--text-muted); font-size: 13px; margin-top: 10px; }
+
+  /* Section title */
+  .section-title {
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+    color: var(--text-muted); text-transform: uppercase; margin: 30px 0 16px;
+  }
+
+  /* Impact rows */
+  .impact-row {
+    display: flex; gap: 12px; align-items: center;
+    padding: 13px 18px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 8px;
+  }
+  .impact-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); min-width: 8px; }
+  .impact-row .label { font-size: 13px; font-weight: 600; }
+  .impact-row .desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Team grid */
+  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .team-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px;
+  }
+  .team-card .area { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+  .team-card .full { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+  .team-card .role { font-size: 12px; line-height: 1.5; margin-bottom: 6px; }
+  .team-card .when { font-size: 11px; color: var(--text-dim); }
+
+  /* Module cards */
+  .module-btn {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; margin-bottom: 8px; cursor: pointer;
+    transition: all 0.15s ease; width: 100%;
+    font-family: inherit; color: inherit; text-align: left;
+  }
+  .module-btn:hover { background: var(--surface-hover); }
+  .module-num {
+    width: 46px; height: 46px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; font-weight: 800;
+  }
+  .module-btn .title { font-size: 15px; font-weight: 700; }
+  .module-btn .sub { font-size: 12px; color: var(--text-muted); }
+  .module-btn .arrow { color: var(--text-dim); font-size: 16px; margin-left: auto; }
+
+  /* Day header */
+  .day-header {
+    border-radius: 18px; padding: 30px 26px; margin-bottom: 24px;
+    border: 1px solid;
+  }
+  .day-header-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .day-num-box {
+    width: 50px; height: 50px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 23px; font-weight: 800;
+  }
+  .day-header .mod-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .day-header .mod-title { font-size: 26px; font-weight: 800; line-height: 1.2; }
+  .day-header .mod-sub { font-size: 14px; color: var(--text-muted); }
+  .day-badge {
+    display: inline-block; padding: 5px 14px; border-radius: 20px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    color: var(--accent); background: var(--accent-soft); text-transform: uppercase; margin-top: 10px;
+  }
+
+  /* Progress bar */
+  .progress-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 22px; margin-bottom: 24px;
+  }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .progress-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+  .progress-track { height: 6px; border-radius: 3px; background: var(--border); }
+  .progress-fill { height: 6px; border-radius: 3px; transition: width 0.4s ease; }
+  .progress-sub { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+
+  /* Section accordion */
+  .section-acc {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; margin-bottom: 16px; overflow: hidden;
+  }
+  .section-acc-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 17px 22px; cursor: pointer; transition: background 0.2s ease;
+    border: none; background: transparent; width: 100%; font-family: inherit; color: inherit; text-align: left;
+  }
+  .section-acc-header:hover { background: var(--surface-hover); }
+  .section-acc-header .left { display: flex; align-items: center; gap: 10px; }
+  .section-acc-header .icon { font-size: 18px; }
+  .section-acc-header .label { font-size: 15px; font-weight: 600; }
+  .section-acc-header .chevron {
+    color: var(--text-muted); font-size: 18px;
+    transition: transform 0.25s ease;
+  }
+  .section-acc-header .chevron.open { transform: rotate(180deg); }
+  .section-acc-body {
+    padding: 4px 22px 22px; border-top: 1px solid var(--border);
+  }
+
+  /* Info rows */
+  .info-row {
+    display: flex; gap: 14px; padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .info-row .ir-label {
+    font-size: 12px; font-weight: 700; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.5px; min-width: 130px; padding-top: 2px;
+  }
+  .info-row .ir-value { font-size: 14px; line-height: 1.6; }
+
+  /* Checklist */
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 11px 0; cursor: pointer; border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+  .check-box {
+    width: 22px; height: 22px; min-width: 22px; border-radius: 6px; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .check-box.unchecked { border: 2px solid var(--border-light); }
+  .check-box.checked { background: var(--green); }
+  .check-box.checked::after { content: '✓'; color: #fff; font-size: 13px; font-weight: 700; }
+  .check-label { font-size: 14px; line-height: 1.5; transition: all 0.2s ease; }
+  .check-label.done { color: var(--text-muted); text-decoration: line-through; }
+
+  /* Colored boxes */
+  .color-box { border-radius: 10px; padding: 18px; margin-bottom: 12px; }
+  .color-box .cb-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .color-box .cb-item { font-size: 13px; padding: 4px 0; display: flex; gap: 8px; line-height: 1.6; }
+
+  /* Topic item */
+  .topic-group { margin-top: 20px; }
+  .topic-group:first-child { margin-top: 12px; }
+  .topic-name { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .topic-item { display: flex; gap: 10px; padding: 6px 0; align-items: flex-start; }
+  .topic-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--text-dim); margin-top: 7px; min-width: 5px; }
+  .topic-item span { font-size: 13px; line-height: 1.6; }
+
+  /* Learning row */
+  .learn-row {
+    display: flex; gap: 10px; padding: 9px 0;
+    border-bottom: 1px solid var(--border); align-items: flex-start;
+  }
+  .learn-row .bulb { font-size: 15px; min-width: 20px; }
+  .learn-row span { font-size: 13px; line-height: 1.6; }
+
+  /* Link placeholder */
+  .link-placeholder {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 16px; background: var(--card); border-radius: 8px;
+    margin-bottom: 6px; border: 1px dashed var(--border-light);
+  }
+  .link-placeholder span { font-size: 13px; color: var(--text-dim); font-style: italic; }
+
+  /* Nav buttons */
+  .nav-row { display: flex; justify-content: space-between; margin-top: 28px; padding-bottom: 32px; }
+  .nav-btn {
+    border-radius: 10px; padding: 13px 22px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit; border: none; transition: opacity 0.15s ease;
+  }
+  .nav-btn:hover { opacity: 0.85; }
+  .nav-prev { background: var(--surface); border: 1px solid var(--border) !important; color: var(--text); }
+  .nav-next { color: #fff; }
+
+  .back-btn {
+    background: none; border: none; color: var(--text-muted); font-size: 13px;
+    cursor: pointer; padding: 8px 0; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 6px; font-family: inherit;
+  }
+  .back-btn:hover { color: var(--text); }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .sidebar { width: 54px; }
+    .sidebar-btn { width: 36px; height: 36px; font-size: 12px; }
+    .main { margin-left: 54px; padding: 20px 16px; }
+    .hero { padding: 36px 24px; }
+    .hero h1 { font-size: 26px; }
+    .team-grid { grid-template-columns: 1fr; }
+    .info-row { flex-direction: column; gap: 4px; }
+    .info-row .ir-label { min-width: unset; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+// ── Data ──
+const DAYS = [
+  {
+    num: 1, day: "LUN", title: "Fundamentos", subtitle: "Las bases del Hunter", color: "var(--accent)", colorSoft: "var(--accent-soft)",
+    objective: "Comprender los fundamentos del rol: contrato, pitch estandarizado, estructura de PnL, prospección de leads y realizar una primera simulación de llamadas.",
+    topics: [
+      { name: "Lectura del Contrato", items: ["Revisión detallada del contrato comercial de la empresa", "Comprensión de términos, condiciones y alcance del servicio/producto", "Identificación de cláusulas clave que el Hunter debe dominar frente al cliente"] },
+      { name: "Entrenamiento de Pitch (Estandarización)", items: ["Estructura del pitch comercial estándar", "Elementos obligatorios: apertura, propuesta de valor, diferenciadores, cierre", "Práctica de pitch en voz alta con feedback"] },
+      { name: "Capacitación en PnL", items: ["Estructura del PnL relevante para la venta", "Cómo conectar el pitch con el impacto financiero del cliente", "Argumentos basados en rentabilidad y retorno de inversión"] },
+      { name: "Gestión de Leads", items: ["Fuentes de leads y cómo priorizarlos", "Criterios de cualificación de leads", "Registro y seguimiento en el CRM"] },
+      { name: "Simulación de Llamadas", items: ["Roleplay de primera llamada en frío", "Práctica de apertura, manejo de interés y cierre", "Feedback inmediato del líder o par"] },
+    ],
+    activity: "Realizar una simulación completa de llamada en frío frente a un compañero o líder, aplicando el pitch estandarizado y los argumentos de PnL. Documentar las áreas de mejora identificadas.",
+    kpi: "Pitch estandarizado practicado y validado + primera simulación de llamada completada con feedback documentado.",
+    learnings: ["El contrato define el marco de lo que puedes prometer al cliente","El pitch estandarizado es la base: no improvises sin dominar primero la estructura","El PnL conecta tu discurso con lo que realmente importa al decisor","La cualificación de leads evita perder tiempo en prospectos sin potencial","La simulación es el espacio seguro para equivocarte antes de la llamada real"],
+    checklist: ["Leí y comprendí el contrato comercial","Conozco la estructura del pitch estandarizado","Puedo explicar cómo el PnL se conecta con la propuesta de valor","Sé cómo cualificar y priorizar leads","Realicé al menos 1 simulación de llamada con feedback","Documenté mis áreas de mejora"],
+  },
+  {
+    num: 2, day: "MAR", title: "Transición", subtitle: "De la teoría a la práctica", color: "var(--orange)", colorSoft: "var(--orange-soft)",
+    objective: "Resolver dudas del contrato, dominar el manejo de objeciones, conocer las herramientas (Juan Onboarding + Power BI), construir un pitch basado en datos, e iniciar llamadas reales con shadowing del líder.",
+    topics: [
+      { name: "MAÑANA — Sesiones de Capacitación", items: ["Dudas frente al contrato: resolución de preguntas del Día 1","Manejo de objeciones: escenarios comunes y respuestas efectivas","Intro a herramientas — Juan Onboarding + Power BI","Pitch basado en datos (Power BI)","Simulacro de llamadas con objeciones integradas"] },
+      { name: "TARDE — Inicio de Llamadas Reales", items: ["Inicio de llamadas reales a prospectos","Shadowing con líder de equipo","Feedback en tiempo real"] },
+    ],
+    interaction360: null,
+    shadowing: { desc: "Te unirás como observador a llamadas reales junto al líder de equipo. Tu primera exposición al flujo real de ventas.", observe: "Estructura de la llamada, tono de voz, manejo de silencios, propuesta de valor, respuesta a objeciones en vivo.", analyze: "Diferencias entre simulación vs. llamada real. Momentos de interés o resistencia del prospecto.", document: "Al menos 3 aprendizajes clave del shadowing y 2 técnicas que quieras replicar." },
+    activity: "Realizar al menos 3 llamadas reales (con acompañamiento del líder) aplicando pitch basado en datos y manejo de objeciones.",
+    kpi: "Mínimo 3 llamadas reales + documento de objeciones + feedback del líder documentado.",
+    learnings: ["Las objeciones son oportunidades, no rechazos","Power BI transforma tu pitch de genérico a personalizado con datos reales","El shadowing con el líder acelera tu curva de aprendizaje exponencialmente","El feedback en tiempo real es el recurso más valioso de esta etapa","Las herramientas no son opcionales: son tu ventaja competitiva"],
+    checklist: ["Resolví mis dudas sobre el contrato","Conozco las objeciones más comunes y sus respuestas","Navegué Juan Onboarding y Power BI básico","Construí un pitch basado en datos","Realicé al menos 3 llamadas reales con acompañamiento","Hice shadowing con el líder y documenté aprendizajes","Recibí y documenté feedback en tiempo real"],
+  },
+  {
+    num: 3, day: "MIÉ", title: "Activación", subtitle: "Pipeline comienza aquí", color: "var(--orange)", colorSoft: "var(--orange-soft)",
+    badge: "🔴 PIPELINE COMIENZA AQUÍ",
+    objective: "Participar en clínica de ventas, intensificar llamadas, iniciar negociaciones, gestionar pipeline y hacer deep dive en herramientas.",
+    topics: [
+      { name: "Sesiones de Capacitación", items: ["Clínica de ventas: análisis de casos reales, retroalimentación grupal","Bloque intensivo de llamadas para generar pipeline","Inicio de negociaciones: de la llamada al compromiso","Intro a gestión de pipeline: registrar, clasificar y avanzar oportunidades"] },
+      { name: "Deep Dive — Herramientas", items: ["Juan Onboarding (uso práctico): aplicación real en flujo de trabajo diario","Power BI (aplicado a negociaciones): dashboards para preparar y cerrar negociaciones"] },
+    ],
+    interaction360: null,
+    activity: "Bloque intensivo de llamadas con objetivo de generar oportunidades reales para el pipeline. Registrar cada oportunidad con clasificación y próximo paso.",
+    kpi: "Pipeline con mínimo 3 oportunidades + uso práctico demostrado de Juan Onboarding y Power BI.",
+    learnings: ["La clínica de ventas es tu espacio para aprender de errores propios y ajenos","El pipeline no es una lista de deseos: cada oportunidad debe tener criterio de avance","Power BI aplicado a negociaciones te da argumentos basados en evidencia","El volumen importa, pero la calidad define el resultado","A partir de hoy, tu pipeline es tu responsabilidad"],
+    checklist: ["Participé en la clínica de ventas","Realicé bloque intensivo de llamadas","Inicié al menos 1 negociación real","Registré oportunidades en el pipeline","Usé Juan Onboarding de forma práctica","Usé Power BI para argumentos de negociación","Tengo al menos 3 oportunidades documentadas"],
+  },
+  {
+    num: 4, day: "JUE", title: "Calle", subtitle: "Salida a campo", color: "var(--purple)", colorSoft: "var(--purple-soft)",
+    badge: "⚡ SALIDA A CALLE",
+    objective: "Ejecutar en campo: visitas presenciales, shadowing de cierres y negociaciones, manejo de objeciones en campo y seguimiento activo del pipeline.",
+    topics: [
+      { name: "Ejecución en Campo", items: ["Visitas presenciales a prospectos","Foco en cierres: identificar oportunidades listas para cerrar","Shadowing de cierres con líder","Shadowing de negociaciones avanzadas en campo","Manejo de objeciones en contexto presencial","Seguimiento de pipeline activo con información de campo"] },
+    ],
+    interaction360: { area: "Farmer", observe: "Cómo se lleva a cabo un handoff y conocer su estructura completa. Identificar posibles dolores que desde una creación errónea de la tienda pueda generar problemas a futuro para el Farmer y el cliente.", questions: "¿Cuál es el proceso formal del handoff? ¿Qué información es crítica para que la cuenta no tenga fricciones? ¿Qué errores en la creación de tienda generan más problemas post-venta?", deliverable: "Documento con la estructura del handoff observado y listado de posibles dolores por creación errónea de tienda." },
+    shadowing: { desc: "Acompañarás al líder y/o Farmer en visitas presenciales reales. Rol: observador activo en cierres y negociaciones.", observe: "Lenguaje corporal, estructura de reunión presencial, técnicas de cierre en vivo, generación de confianza en persona.", analyze: "Qué elementos presenciales no se replican por teléfono. Cómo adaptar el discurso. Qué hizo el líder/Farmer diferente.", document: "3 aprendizajes de campo, 2 técnicas de cierre, 1 estrategia de manejo de objeciones presencial." },
+    activity: "Realizar visitas presenciales a prospectos con acompañamiento. Aplicar pitch y manejo de objeciones en contexto presencial. Actualizar pipeline.",
+    kpi: "Reporte de visitas completado + pipeline actualizado + aprendizajes de shadowing documentados.",
+    learnings: ["La venta presencial requiere lectura de lenguaje corporal y manejo de ambiente","El shadowing de cierres es la mejor escuela","El campo da información que la llamada no: contexto, competencia, necesidades no verbalizadas","Actualizar el pipeline en tiempo real mantiene tu gestión limpia","Lo que aprendes hoy define tu efectividad de mañana"],
+    checklist: ["Realicé visitas presenciales a prospectos","Hice shadowing de al menos 1 cierre con líder","Hice shadowing de al menos 1 negociación","Apliqué manejo de objeciones en campo","Actualicé mi pipeline con información de campo","Documenté aprendizajes de la jornada de campo","Identifiqué oportunidades de mejora para el Día 5"],
+  },
+  {
+    num: 5, day: "VIE", title: "Autonomía", subtitle: "Ejecución independiente", color: "var(--green)", colorSoft: "var(--green-soft)",
+    objective: "Ejecutar de forma autónoma: jornada completa de cierres, gestión independiente del pipeline, llamadas y visitas sin supervisión, negociaciones independientes, revisión de herramientas y evaluación semanal.",
+    topics: [
+      { name: "Ejecución Autónoma", items: ["Jornada completa de cierres","Gestión autónoma del pipeline","Llamadas + visitas sin supervisión directa","Negociaciones independientes","Revisión final de herramientas"] },
+      { name: "Evaluación de Desempeño Semanal", items: ["Revisión integral del desempeño de los 5 días","Análisis de métricas: llamadas, visitas, oportunidades, cierres","Feedback del líder sobre fortalezas y áreas de mejora","Definición de plan de acción post-onboarding"] },
+    ],
+    interaction360: null,
+    handoff: {
+      intro: "El handoff es el momento en que transfieres una cuenta cerrada al Farmer. Un buen handoff garantiza la satisfacción del cliente y la continuidad del negocio.",
+      good: ["Transferencia completa de toda la información relevante del cliente","Contexto claro de la negociación: qué se prometió, qué expectativas tiene el cliente","Documentación organizada y accesible para el Farmer","Comunicación al cliente sobre el cambio de responsable","Reunión de transición Hunter-Farmer-Cliente (cuando aplique)"],
+      info: ["Datos del contacto principal y decisores","Resumen de negociación: propuesta, condiciones, precio"],
+      checklist: ["Toda la información del cliente está documentada","Resumen de negociación completo (propuesta, condiciones, precio)","Historial de interacciones registrado en CRM","Compromisos documentados con plazos","Farmer tiene acceso a toda la documentación","Se comunicó al cliente sobre la transición","Se realizó reunión de transición Hunter-Farmer-Cliente","No hay promesas sin documentar"],
+    },
+    activity: "Ejecutar jornada completa de cierres y gestión de pipeline de forma autónoma. Realizar o simular handoff de al menos 1 cuenta al Farmer. Evaluación de desempeño semanal.",
+    kpi: "Evaluación completada + al menos 1 handoff ejecutado o simulado + pipeline actualizado + plan de acción post-onboarding.",
+    learnings: ["La autonomía se construye sobre los fundamentos de los 4 días anteriores","El handoff al Farmer es tan importante como el cierre mismo","Tu pipeline es tu herramienta de gestión más importante","La evaluación semanal es tu mapa de ruta para las próximas semanas","A partir de hoy, eres el dueño completo de tu funnel comercial"],
+    checklist: ["Ejecuté jornada completa de cierres de forma autónoma","Gestioné el pipeline sin supervisión","Realicé llamadas y/o visitas de forma independiente","Lideré al menos 1 negociación de principio a fin","Revisé y validé dominio de herramientas","Ejecuté o simulé handoff de al menos 1 cuenta","Completé la evaluación de desempeño semanal","Tengo plan de acción post-onboarding definido"],
+  },
+];
+
+const IMPACT_MAP = [
+  { action: "Prospectas y cualificas leads", impact: "Alimentas el pipeline de toda la operación" },
+  { action: "Realizas llamadas y visitas", impact: "Generas las oportunidades que el equipo necesita" },
+  { action: "Cierras negociaciones", impact: "Conviertes prospectos en clientes reales" },
+  { action: "Haces un buen handoff", impact: "Garantizas retención y crecimiento de la cuenta" },
+  { action: "Mantienes tu pipeline limpio", impact: "Permites pronósticos confiables para la empresa" },
+];
+
+const TEAM_360 = [
+  { area: "TAM", full: "Technical Account Manager", role: "Acompaña técnicamente al cliente post-venta", when: "Día 2 – Herramientas / Día 3 – Deep dive", color: "var(--accent)" },
+  { area: "CAM", full: "Customer Account Manager", role: "Gestiona la relación comercial del cliente activo", when: "Día 3 – Clínica / Día 4 – Shadowing", color: "var(--blue)" },
+  { area: "Farmer", full: "Gestión de Cuentas", role: "Administra y hace crecer las cuentas cerradas", when: "Día 4 – Shadowing / Día 5 – Handoff", color: "var(--green)" },
+  { area: "Líder", full: "Líder de Equipo", role: "Acompaña tu desarrollo y da feedback en tiempo real", when: "Día 2 – Shadowing / Día 4 – Campo", color: "var(--orange)" },
+];
+
+// ── State ──
+let currentPage = 0;
+let checks = JSON.parse(localStorage.getItem('onb_checks') || '{}');
+let openSections = {};
+
+function saveChecks() { localStorage.setItem('onb_checks', JSON.stringify(checks)); }
+function toggleCheck(key) { checks[key] = !checks[key]; saveChecks(); render(); }
+function toggleSection(key) { openSections[key] = !openSections[key]; render(); }
+function navigate(p) { currentPage = p; openSections = {}; window.scrollTo(0,0); render(); }
+
+function getProgress(dayNum) {
+  const d = DAYS[dayNum - 1];
+  const done = d.checklist.filter((_, i) => checks[`d${d.num}_${i}`]).length;
+  return { done, total: d.checklist.length, pct: Math.round((done / d.checklist.length) * 100) };
+}
+function getTotalProgress() {
+  let done = 0, total = 0;
+  DAYS.forEach(d => { total += d.checklist.length; d.checklist.forEach((_, i) => { if (checks[`d${d.num}_${i}`]) done++; }); });
+  return Math.round((done / total) * 100);
+}
+
+// ── Render helpers ──
+function sectionAcc(id, icon, title, borderColor, content, defaultOpen) {
+  if (openSections[id] === undefined && defaultOpen) openSections[id] = true;
+  const isOpen = !!openSections[id];
+  return `
+    <div class="section-acc">
+      <button class="section-acc-header" style="border-left:3px solid ${borderColor}" onclick="toggleSection('${id}')">
+        <div class="left"><span class="icon">${icon}</span><span class="label">${title}</span></div>
+        <span class="chevron ${isOpen ? 'open' : ''}">▾</span>
+      </button>
+      ${isOpen ? `<div class="section-acc-body">${content}</div>` : ''}
+    </div>`;
+}
+
+function checkItemHTML(key, label) {
+  const done = !!checks[key];
+  return `<div class="check-item" onclick="toggleCheck('${key}')">
+    <div class="check-box ${done ? 'checked' : 'unchecked'}"></div>
+    <span class="check-label ${done ? 'done' : ''}">${label}</span>
+  </div>`;
+}
+
+// ── Pages ──
+function renderHome() {
+  let modulesHTML = DAYS.map(d => {
+    const p = getProgress(d.num);
+    const allDone = p.pct === 100;
+    return `<button class="module-btn" onclick="navigate(${d.num})" onmouseenter="this.style.borderColor='${d.color}'" onmouseleave="this.style.borderColor='var(--border)'">
+      <div class="module-num" style="background:${d.colorSoft};color:${d.color}">${allDone ? '✓' : d.num}</div>
+      <div style="flex:1"><div class="title">${d.title}</div><div class="sub">${d.subtitle} — ${d.day}</div></div>
+      <span class="arrow">→</span>
+    </button>`;
+  }).join('');
+
+  let impactHTML = IMPACT_MAP.map(r => `
+    <div class="impact-row">
+      <div class="impact-dot"></div>
+      <div style="flex:1"><div class="label">${r.action}</div><div class="desc">${r.impact}</div></div>
+    </div>`).join('');
+
+  let teamHTML = TEAM_360.map(t => `
+    <div class="team-card">
+      <div class="area" style="color:${t.color}">${t.area}</div>
+      <div class="full">${t.full}</div>
+      <div class="role">${t.role}</div>
+      <div class="when">${t.when}</div>
+    </div>`).join('');
+
+  return `<div class="fade-up">
+    <div class="hero">
+      <div class="hero-circle1"></div><div class="hero-circle2"></div>
+      <div class="hero-content">
+        <div class="hero-label">Equipo Sales Hunting</div>
+        <h1>Hoja de Ruta<br>Onboarding</h1>
+        <p>Programa intensivo de 5 días para nuevos Hunters</p>
+      </div>
+    </div>
+    <div class="section-title">Conoce Rappi</div>
+    <div class="info-card" style="border-left:3px solid var(--orange)">
+      <p><a href="https://about.rappi.com" target="_blank" style="color:var(--orange);font-weight:600;text-decoration:none">Conoce más aquí →</a></p>
+    </div>
+
+    <div class="section-title">🎓 Rappi Academy</div>
+    <div class="info-card" style="border-left:3px solid var(--blue)">
+      <p style="margin-bottom:10px">Tu iniciativa es lo que vale y aporta. Por eso tenemos para ti un portal de aprendizaje exclusivo.</p>
+      <p><a href="https://rappi.udemy.com/organization/home/" target="_blank" style="color:var(--blue);font-weight:600;text-decoration:none">Accede a Rappi Academy aquí →</a></p>
+    </div>
+
+    <div class="section-title">⚠️ Buenas Prácticas y Control de Malas Prácticas</div>
+    <div class="info-card" style="border-left:3px solid var(--accent);padding-bottom:0">
+      <p style="margin-bottom:12px;font-weight:600;color:var(--accent)">Políticas para prevención de fraude y malas prácticas</p>
+      <p style="margin-bottom:14px;font-size:13px;color:var(--text-muted);line-height:1.6">Como Hunter representas a Rappi frente al mercado. Es fundamental que conozcas y cumplas las políticas que protegen la integridad del negocio, de los clientes y de tu carrera.</p>
+      <div id="bp-toggle" onclick="document.getElementById('bp-detail').style.display = document.getElementById('bp-detail').style.display === 'none' ? 'block' : 'none'; this.querySelector('.bp-arrow').textContent = document.getElementById('bp-detail').style.display === 'none' ? '▸' : '▾'; this.querySelector('.bp-label').textContent = document.getElementById('bp-detail').style.display === 'none' ? 'Ver más' : 'Ver menos'" style="cursor:pointer;padding:12px 0;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px">
+        <span class="bp-arrow" style="color:var(--accent);font-size:14px">▸</span>
+        <span class="bp-label" style="font-size:13px;font-weight:600;color:var(--accent)">Ver más</span>
+      </div>
+      <div id="bp-detail" style="display:none;padding-bottom:20px">
+        <div style="background:var(--accent-soft);border-radius:10px;padding:16px;margin-bottom:12px">
+          <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:10px">🚫 Conductas prohibidas (fraude y malas prácticas)</div>
+          <div style="display:flex;gap:10px;padding:6px 0;align-items:flex-start"><span style="color:var(--accent)">✕</span><span style="font-size:13px;line-height:1.6">Falsificar información de prospectos o clientes en el CRM o pipeline</span></div>
+          <div style="display:flex;gap:10px;padding:6px 0;align-items:flex-start"><span style="color:var(--accent)">✕</span><span style="font-size:13px;line-height:1.6">Registrar oportunidades o cierres ficticios para inflar métricas</span></div>
+          <div style="display:flex;gap:10px;padding:6px 0;align-items:flex-start"><span style="color:var(--accent)">✕</span><span style="font-size:13px;line-height:1.6">Prometer condiciones, precios o beneficios no autorizados al cliente</span></div>
+          <div style="display:flex;gap:10px;padding:6px 0;align-items:flex-start"><span style="color:var(--accent)">✕</span><span style="font-size:13px;line-height:1.6">Manipular datos de ventas o reportes de desempeño</span></div>
+          <div style="display:flex;gap:10px;padding:6px 0;align-items:flex-start"><span style="color:var(--accent)">✕</span><span style="font-size:13px;line-height:1.6">Uso indebido de información confidencial de clientes o de la empresa</span></div>
+          <div style="display:flex;gap:10px;padding:6px 0;align-items:flex-start"><span style="color:var(--accent)">✕</span><span style="font-size:13px;line-height:1.6">Conflictos de interés no declarados con prospectos o competidores</span></div>
+        </div>
+        <div style="background:var(--green-soft);border-radius:10px;padding:16px;margin-bottom:12px">
+          <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px">✅ Lo que sí debes hacer</div>
+          <div style="display:flex;gap:10px;padding:6px 0;align-items:flex-start"><span style="color:var(--green)">•</span><span style="font-size:13px;line-height:1.6">Registrar información veraz y verificable en todas las herramientas</span></div>
+          <div style="display:flex;gap:10px;padding:6px 0;align-items:flex-start"><span style="color:var(--green)">•</span><span style="font-size:13px;line-height:1.6">Respetar las condiciones comerciales aprobadas por la empresa</span></div>
+          <div style="display:flex;gap:10px;padding:6px 0;align-items:flex-start"><span style="color:var(--green)">•</span><span style="font-size:13px;line-height:1.6">Reportar cualquier irregularidad o situación sospechosa a tu líder</span></div>
+          <div style="display:flex;gap:10px;padding:6px 0;align-items:flex-start"><span style="color:var(--green)">•</span><span style="font-size:13px;line-height:1.6">Proteger la información confidencial de clientes y del negocio</span></div>
+          <div style="display:flex;gap:10px;padding:6px 0;align-items:flex-start"><span style="color:var(--green)">•</span><span style="font-size:13px;line-height:1.6">Actuar con transparencia y ética en cada interacción comercial</span></div>
+        </div>
+        <div style="background:var(--yellow-soft);border-radius:10px;padding:16px">
+          <p style="font-size:12px;font-weight:700;color:var(--yellow);margin-bottom:6px">📋 Control y consecuencias</p>
+          <p style="font-size:13px;color:var(--text);line-height:1.6">El equipo de liderazgo realiza auditorías periódicas sobre pipeline, CRM y reportes. El incumplimiento de estas políticas puede derivar en acciones disciplinarias, incluyendo desvinculación. Ante cualquier duda, consulta con tu líder antes de actuar.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <p><strong>Tu rol es crítico.</strong> Como Hunter, eres el inicio del funnel comercial. Cada lead que prospectas, cada llamada y cada negociación alimenta toda la cadena de valor.</p>
+      <p class="sub">Sin tu ejecución, no hay pipeline, no hay cierres y no hay crecimiento.</p>
+    </div>
+    <div class="section-title">Módulos</div>
+    ${modulesHTML}
+  </div>`;
+}
+
+function renderDay(dayNum) {
+  const d = DAYS[dayNum - 1];
+  const p = getProgress(dayNum);
+
+  let topicsHTML = d.topics.map(t => `
+    <div class="topic-group">
+      <div class="topic-name" style="color:${d.color}">${t.name}</div>
+      ${t.items.map(item => `<div class="topic-item"><div class="topic-dot"></div><span>${item}</span></div>`).join('')}
+    </div>`).join('');
+
+  let interaction360HTML = '';
+  if (d.interaction360) {
+    interaction360HTML = sectionAcc('i360', '🔄', `Experiencia 360° — ${d.interaction360.area}`, 'var(--blue)', `
+      <div style="margin-top:12px">
+        <div class="info-row"><span class="ir-label">Qué observar</span><span class="ir-value">${d.interaction360.observe}</span></div>
+        <div class="info-row"><span class="ir-label">Preguntas</span><span class="ir-value">${d.interaction360.questions}</span></div>
+        <div class="info-row"><span class="ir-label">Entregable</span><span class="ir-value">${d.interaction360.deliverable}</span></div>
+      </div>`, false);
+  }
+
+  let shadowingHTML = '';
+  if (d.shadowing) {
+    shadowingHTML = sectionAcc('shadow', '👁️', 'Shadowing (Observación)', 'var(--purple)', `
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin:12px 0 0">${d.shadowing.desc}</p>
+      <div style="margin-top:8px">
+        <div class="info-row"><span class="ir-label">Qué observar</span><span class="ir-value">${d.shadowing.observe}</span></div>
+        <div class="info-row"><span class="ir-label">Qué analizar</span><span class="ir-value">${d.shadowing.analyze}</span></div>
+        <div class="info-row"><span class="ir-label">Documentar</span><span class="ir-value">${d.shadowing.document}</span></div>
+      </div>`, false);
+  }
+
+  let handoffHTML = '';
+  if (d.handoff) {
+    const h = d.handoff;
+    handoffHTML = sectionAcc('handoff', '🤝', 'Handoff Hunter → Farmer', 'var(--green)', `
+      <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin:12px 0 16px">${h.intro}</p>
+      <div class="color-box" style="background:var(--green-soft)">
+        <div class="cb-title" style="color:var(--green)">✅ Qué es un Buen Handoff</div>
+        ${h.good.map(g => `<div class="cb-item"><span style="color:var(--green)">•</span>${g}</div>`).join('')}
+      </div>
+      <div class="color-box" style="background:var(--blue-soft)">
+        <div class="cb-title" style="color:var(--blue)">📋 Información a Entregar</div>
+        ${h.info.map(g => `<div class="cb-item"><span style="color:var(--blue)">•</span>${g}</div>`).join('')}
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-top:4px">
+        <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px">Checklist de Handoff</div>
+        ${h.checklist.map((item, i) => checkItemHTML(`h_${i}`, item)).join('')}
+      </div>`, true);
+  }
+
+  let checklistHTML = d.checklist.map((item, i) => checkItemHTML(`d${d.num}_${i}`, item)).join('');
+
+  let learningsHTML = d.learnings.map(l => `<div class="learn-row"><span class="bulb">💡</span><span>${l}</span></div>`).join('');
+
+  let linksHTML = ["Enlace a grabación de la sesión","Resumen del contenido","Presentación / slides utilizados","Plantillas y formatos de apoyo"].map(m => `
+    <div class="link-placeholder"><span>🔗</span><span>[${m}]</span></div>`).join('');
+
+  let prevBtn = dayNum > 1 ? `<button class="nav-btn nav-prev" onclick="navigate(${dayNum - 1})">← Día ${dayNum - 1}</button>` : '<div></div>';
+  let nextBtn = dayNum < 5
+    ? `<button class="nav-btn nav-next" style="background:${d.color}" onclick="navigate(${dayNum + 1})">Día ${dayNum + 1} →</button>`
+    : `<button class="nav-btn nav-next" style="background:var(--green)" onclick="navigate(0)">🏁 Finalizar</button>`;
+
+  return `<div class="fade-up">
+    <button class="back-btn" onclick="navigate(0)">← Volver al inicio</button>
+
+    <div class="day-header" style="background:linear-gradient(135deg,${d.color}18 0%,${d.color}06 100%);border-color:${d.color}44">
+      <div class="day-header-top">
+        <div class="day-num-box" style="background:${d.colorSoft};color:${d.color}">${d.num}</div>
+        <div>
+          <div class="mod-label" style="color:${d.color}">Módulo ${d.num} — ${d.day}</div>
+          <div class="mod-title">${d.title}</div>
+        </div>
+      </div>
+      <div class="mod-sub">${d.subtitle}</div>
+      ${d.badge ? `<div class="day-badge">${d.badge}</div>` : ''}
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-top">
+        <span class="progress-label">Progreso del día</span>
+        <span style="font-size:13px;font-weight:700;color:${p.pct === 100 ? 'var(--green)' : d.color}">${p.pct}%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="background:${p.pct === 100 ? 'var(--green)' : d.color};width:${p.pct}%"></div></div>
+      <div class="progress-sub">${p.done} de ${p.total} completados</div>
+    </div>
+
+    ${sectionAcc('obj', '🎯', 'Objetivo del Día', d.color, `<p style="font-size:14px;line-height:1.7;margin:12px 0 0">${d.objective}</p>`, true)}
+
+    ${sectionAcc('rec', '🎥', 'Grabación de la Sesión', d.color, `
+      <div style="background:var(--card);border-radius:10px;padding:22px;margin-top:12px;border:1px dashed var(--border-light);text-align:center">
+        <span style="font-size:13px;color:var(--text-dim)">📎 Insertar enlace de grabación (Google Meet / Zoom / Loom)</span>
+      </div>`, false)}
+
+    ${sectionAcc('topics', '📖', 'Temas y Sesiones', d.color, topicsHTML, true)}
+
+    ${interaction360HTML}
+    ${shadowingHTML}
+    ${handoffHTML}
+
+    ${sectionAcc('activity', '💪', 'Actividad Práctica', d.color, `<p style="font-size:14px;line-height:1.7;margin:12px 0 0">${d.activity}</p>`, false)}
+
+    ${sectionAcc('kpi', '📊', 'Resultado Esperado (KPI)', 'var(--green)', `
+      <div style="background:var(--green-soft);border-radius:10px;padding:16px;margin-top:12px">
+        <p style="font-size:14px;line-height:1.7;margin:0">${d.kpi}</p>
+      </div>`, false)}
+
+    ${sectionAcc('learn', '🧠', 'Aprendizajes Clave', 'var(--yellow)', `<div style="margin-top:12px">${learningsHTML}</div>`, false)}
+
+    ${sectionAcc('check', '✅', 'Checklist de Cumplimiento', d.color, `<div style="margin-top:8px">${checklistHTML}</div>`, true)}
+
+    ${sectionAcc('material', '📄', 'Material de Apoyo', 'var(--text-dim)', `<div style="margin-top:12px">${linksHTML}</div>`, false)}
+
+    <div class="nav-row">${prevBtn}${nextBtn}</div>
+  </div>`;
+}
+
+// ── Sidebar ──
+function renderSidebar() {
+  let btns = DAYS.map(d => {
+    const p = getProgress(d.num);
+    const active = currentPage === d.num;
+    const done = p.pct === 100;
+    let cls = 'sidebar-btn';
+    let style = '';
+    if (active) { style = `background:${d.color}22;border-color:${d.color}66;color:${d.color};`; }
+    else if (done) { style = `color:var(--green);`; }
+    else { style = `color:var(--text-muted);`; }
+    return `<button class="${cls}" style="${style}" onclick="navigate(${d.num})">${done && !active ? '✓' : d.num}</button>`;
+  }).join('');
+
+  const homeActive = currentPage === 0;
+  return `
+    <button class="sidebar-btn home-btn ${homeActive ? 'active-home' : ''}" onclick="navigate(0)">R</button>
+    ${btns}
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-pct">${getTotalProgress()}%</div>`;
+}
+
+// ── Main render ──
+function render() {
+  const app = document.getElementById('app');
+  const content = currentPage === 0 ? renderHome() : renderDay(currentPage);
+  app.innerHTML = `
+    <div class="sidebar">${renderSidebar()}</div>
+    <div class="main"><div class="main-inner">${content}</div></div>`;
+}
+
+render();
+</script>
+</body>
+</html>
